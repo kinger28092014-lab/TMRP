@@ -1,0 +1,46 @@
+name: Build TeamMatch ResourcePack
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip resource pack if uploaded as ZIP
+        shell: bash
+        run: |
+          for f in *.zip; do
+            if [ -f "$f" ]; then
+              unzip -o "$f"
+            fi
+          done
+
+      - name: Package clean Resource Pack ZIP & compute SHA-1
+        shell: bash
+        run: |
+          mkdir -p dist
+          zip -r dist/TeamMatch-RP-1.2.1.zip pack.mcmeta assets
+          sha1sum dist/TeamMatch-RP-1.2.1.zip | awk '{print $1}' | tee dist/sha1.txt
+
+      - name: Upload Resource Pack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TeamMatch-RP-1.2.1
+          path: |
+            dist/TeamMatch-RP-1.2.1.zip
+            dist/sha1.txt
+
+      - name: Publish Resource Pack to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.1
+          files: |
+            dist/TeamMatch-RP-1.2.1.zip
+            dist/sha1.txt
