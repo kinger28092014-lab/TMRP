@@ -26,21 +26,21 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          zip -r dist/TeamMatch-RP-1.2.2.zip pack.mcmeta assets
-          sha1sum dist/TeamMatch-RP-1.2.2.zip | awk '{print $1}' | tee dist/sha1.txt
+          zip -r dist/TeamMatch-RP-1.2.3.zip pack.mcmeta assets
+          sha1sum dist/TeamMatch-RP-1.2.3.zip | awk '{print $1}' | tee dist/sha1.txt
 
       - name: Upload Resource Pack Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TeamMatch-RP-1.2.2
+          name: TeamMatch-RP-1.2.3
           path: |
-            dist/TeamMatch-RP-1.2.2.zip
+            dist/TeamMatch-RP-1.2.3.zip
             dist/sha1.txt
 
       - name: Publish Resource Pack to Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.2
+          tag_name: v1.2.3
           files: |
-            dist/TeamMatch-RP-1.2.2.zip
+            dist/TeamMatch-RP-1.2.3.zip
             dist/sha1.txt
